@@ -1136,3 +1136,171 @@ footer a:hover { opacity: 0.75; color: #fff; }
     color: var(--texto);
     transition: all 0.3s ease;
 }
+
+/* =========================================================
+   🎄 AMBIENTACIÓN NAVIDEÑA (activa 1 dic - 6 ene)
+========================================================= */
+body.navidad {
+    --acento-nav: #d4af37;
+}
+
+/* --- GUIRNALDA DE LUCES EN NAVBAR --- */
+body.navidad .navbar {
+    position: relative;
+}
+
+body.navidad .navbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background-image:
+        radial-gradient(circle at 10px 12px, #fff7cc 3px, transparent 4px),
+        radial-gradient(circle at 40px 12px, #ffd6e5 3px, transparent 4px),
+        radial-gradient(circle at 70px 12px, #d4af37 3px, transparent 4px),
+        radial-gradient(circle at 100px 12px, #fff7cc 3px, transparent 4px);
+    background-size: 120px 28px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+    opacity: 0.85;
+    animation: luces-twinkle 2.5s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes luces-twinkle {
+    0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 2px #fff7cc); }
+    50% { opacity: 0.55; filter: drop-shadow(0 0 6px #ffd6e5); }
+}
+
+/* --- BANNER NAVIDEÑO (barra superior) --- */
+.banner-navidad {
+    position: fixed;
+    bottom: 105px;
+    right: 25px;
+    z-index: 9997;
+    background: linear-gradient(135deg, var(--rosa-oscuro), var(--dorado));
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(138, 63, 92, 0.35);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    max-width: 220px;
+    line-height: 1.35;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    animation: banner-bounce 3s ease-in-out infinite;
+}
+
+body.navidad .banner-navidad {
+    display: flex;
+}
+
+.banner-navidad i {
+    font-size: 1.3rem;
+    color: #fff7cc;
+}
+
+.banner-navidad .cerrar-banner {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: 4px;
+    padding: 0 2px;
+}
+.banner-navidad .cerrar-banner:hover {
+    color: #fff;
+}
+
+@keyframes banner-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* --- COPOS DE NIEVE (contenedor) --- */
+#nieve-navidad {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    overflow: hidden;
+    display: none;
+}
+
+body.navidad #nieve-navidad {
+    display: block;
+}
+
+.copo {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    text-shadow: 0 0 4px rgba(201, 107, 138, 0.5);
+    opacity: 0.75;
+    animation: caer-copo linear infinite;
+}
+
+@keyframes caer-copo {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.75; }
+    90% { opacity: 0.75; }
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- DETALLE NAVIDEÑO EN HERO --- */
+.hero-tag-navidad {
+    display: none;
+    font-family: var(--font-titulo);
+    font-size: 1.3rem;
+    color: var(--dorado);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+body.navidad .hero-tag-navidad {
+    display: block;
+}
+
+/* --- BRILLO DORADO NAVIDEÑO EN TÍTULOS --- */
+body.navidad .titulo {
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+}
+
+body.navidad .logo-text-dy {
+    animation: brillo-nav 3s ease-in-out infinite;
+}
+
+@keyframes brillo-nav {
+    0%, 100% { text-shadow: 0 0 4px rgba(212, 175, 55, 0.6); }
+    50% { text-shadow: 0 0 10px rgba(212, 175, 55, 1); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    body.navidad .navbar::before {
+        height: 20px;
+        background-size: 100px 20px;
+    }
+    .banner-navidad {
+        bottom: 90px;
+        right: 15px;
+        font-size: 0.78rem;
+        padding: 10px 14px;
+        max-width: 180px;
+    }
+    .copo {
+        font-size: 12px !important;
+    }
+}
