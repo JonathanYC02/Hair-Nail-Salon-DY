@@ -112,6 +112,7 @@
             </div>
 
             <div class="col-md-6 text-center text-md-start" data-aos="fade-left">
+                <p class="hero-tag-navidad">✨ Feliz Navidad de Nail Salon DY ✨</p>
                 <p class="hero-tag">Nail Studio · Durán</p>
                 <h1 class="hero-titulo">Tu Estilo</h1>
                 <h2 class="hero-subtitulo">Nuestra Perfección</h2>
@@ -935,6 +936,44 @@ document.getElementById('formReserva').addEventListener('submit', e => {
     const msg = `Hola Dayannita 💌%0A%0AQuiero agendar una cita:%0A👤 ${nombre}%0A💅 ${servicio}%0A📅 ${fecha}%0A🕐 ${hora}`;
     window.open(`https://wa.me/593981981145?text=${msg}`, '_blank');
 });
+
+/* =========================================================
+   🎄 AMBIENTACIÓN NAVIDEÑA (auto 1 dic - 6 ene)
+========================================================= */
+(function activarNavidad() {
+    const ahora = new Date();
+    const mes = ahora.getMonth();
+    const dia = ahora.getDate();
+
+    const esNavidad =
+        (mes === 11 && dia >= 1) ||
+        (mes === 0 && dia <= 6);
+
+    if (!esNavidad) return;
+
+    document.body.classList.add('navidad');
+
+    const contenedor = document.getElementById('nieve-navidad');
+    const cantidad = 35;
+    const simbolos = ['❄', '❅', '❆', '✦', '•'];
+
+    for (let i = 0; i < cantidad; i++) {
+        const copo = document.createElement('span');
+        copo.classList.add('copo');
+        copo.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        copo.style.left = Math.random() * 100 + '%';
+        copo.style.fontSize = (Math.random() * 14 + 10) + 'px';
+        copo.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        copo.style.animationDelay = (Math.random() * 10) + 's';
+        copo.style.opacity = (Math.random() * 0.5 + 0.4);
+        contenedor.appendChild(copo);
+    }
+
+    const bannerCerrado = localStorage.getItem('bannerNavidadCerrado');
+    if (bannerCerrado === 'true') {
+        document.getElementById('bannerNavidad').style.display = 'none';
+    }
+})();
 </script>
 
 </body>
